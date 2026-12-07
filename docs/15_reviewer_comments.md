@@ -113,7 +113,7 @@ Numbers are from `outputs/` (see `docs/RUN_LOG.md` style sources in the paper). 
 | Comment | What was done | Where |
 |---|---|---|
 | R1-Q1, R2-W1, R2-Q1 field images | PlantDoc, 1,407 images in 13 matching classes. Accuracy 0.205 (MobileNetV2 frozen), 0.178 (fine-tuned), 0.234 and 0.251 (ResNet50). Grad-CAM and Eigen-CAM on all of them. SHAP, LIME, Score-CAM and Eigen-CAM on 60 images for the frozen MobileNetV2: the correlation between maps of different images falls to about zero | Sections III, V, VI-G, Tables VII and VIII |
-| R1 weakness: small samples | Grad-CAM and Eigen-CAM on all 3,094 test images and all 1,407 field images. SHAP and LIME stay at 60 images (18 s per image on the laptop) | Section VI-G, Table VII, Section VII |
+| R1 weakness: small samples | Grad-CAM and Eigen-CAM on all 3,094 test images and all 1,407 field images. SHAP and LIME on 300 images for the frozen MobileNetV2 (Grad-CAM and LIME 0.185 against 0.078 for different images, the same pattern as on 60 images); 60 images for the other settings (18 s per image on the laptop) | Section VI-G, Table VII, Section VII |
 | R1-Q2 frozen backbone | Reason for freezing given. MobileNetV2 (last 6 blocks) and ResNet50 (layer3 and layer4) fine-tuned for 5 epochs: 0.983 and 0.988 test accuracy, no overfitting. Grad-CAM stability and agreement repeated | Sections IV-A, V, VI-D, VI-G |
 | R1-Q2 which method is reliable | Answered in the Discussion: not shown; Grad-CAM as the cheap default, with the reasons and limits | Section VII |
 | R2-Q3 other methods | Score-CAM and Eigen-CAM run. They do not link to SHAP or LIME better than Grad-CAM. Integrated Gradients run on 60 images (own implementation; first run used a black baseline and failed the completeness check, so it was redone with a mean-gray baseline: attributions add up to the class-score change within 4% to 6% on four images). It matches SHAP closely (0.513; nearest map right for 59 of 60) and nothing else | Sections IV-B, VI-D, VI-E, VII |
@@ -124,6 +124,6 @@ Numbers are from `outputs/` (see `docs/RUN_LOG.md` style sources in the paper). 
 ## Open points
 
 - Integrated Gradients was run on the 60 PlantVillage images of the frozen MobileNetV2 only, not on the fine-tuned network or PlantDoc.
-- SHAP and LIME were run on 60 images only. A third architecture and ResNet50 SHAP and LIME were not run.
+- SHAP and LIME were run on 300 images for the frozen MobileNetV2 and on 60 images for the other settings. A third architecture and ResNet50 SHAP and LIME were not run.
 - PlantDoc class matching is ours and unchecked (bell pepper leaf spot taken as bell pepper bacterial spot).
 - The first-page footer still has the template text (`XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE`). The organisers fill it.

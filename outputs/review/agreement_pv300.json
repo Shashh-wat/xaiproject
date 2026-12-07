@@ -1,0 +1,37 @@
+{
+  "n_images": 300,
+  "chance_top1": 0.0033333333333333335,
+  "pairs": {
+    "gradcam-eigencam": {
+      "pearson_same_image": 0.5135670865207534,
+      "pearson_other_images": 0.4262080985631069,
+      "top1_same_image": 0.02
+    },
+    "gradcam-shap": {
+      "pearson_same_image": 0.12935564398935773,
+      "pearson_other_images": 0.10782766172290294,
+      "top1_same_image": 0.006666666666666667
+    },
+    "gradcam-lime": {
+      "pearson_same_image": 0.18464425520424552,
+      "pearson_other_images": 0.07768686982168516,
+      "top1_same_image": 0.02
+    },
+    "eigencam-shap": {
+      "pearson_same_image": 0.1606875675800139,
+      "pearson_other_images": 0.10047106244365873,
+      "top1_same_image": 0.015
+    },
+    "eigencam-lime": {
+      "pearson_same_image": 0.11771663800518202,
+      "pearson_other_images": 0.08540907215386818,
+      "top1_same_image": 0.005
+    },
+    "shap-lime": {
+      "pearson_same_image": 0.039767002301423826,
+      "pearson_other_images": 0.02927317326792595,
+      "top1_same_image": 0.016666666666666666
+    }
+  },
+  "accuracy_on_images": 0.9233333333333333
+}

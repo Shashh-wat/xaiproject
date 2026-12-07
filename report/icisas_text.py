@@ -16,13 +16,18 @@ def EQ(markup, num, size=None):
             '<w:tab w:val="center" w:pos="115pt"/><w:tab w:val="end" w:pos="243pt"/></w:tabs>')
     add(para("equation", f"\t{markup}\t({num})", ppr=tabs, font="Times New Roman", size=size))
 
+# ------------------------------------------------------------ 300-image SHAP and LIME run
+A300 = jload("outputs/review/agreement_pv300.json")
+_p = A300["pairs"]; GL, GS, SL, GE = _p["gradcam-lime"], _p["gradcam-shap"], _p["shap-lime"], _p["gradcam-eigencam"]
+chk("300: gradcam-lime same", GL["pearson_same_image"], 0.185, 5e-4); chk("300: n", A300["n_images"], 300, 0)
+
 # ------------------------------------------------------------ abstract
 ABSTRACT_TEXT = ("Abstract\u2014A crop disease classifier that returns only a label gives a grower no reason to trust it. We train two convolutional networks, MobileNetV2 and ResNet50, "
     "on a 15-class, 20,638-image copy of the PlantVillage dataset and explain their predictions with Grad-CAM, SHAP and LIME, adding Score-CAM and Eigen-CAM. "
     "With a frozen backbone the networks reach 91.8% and 88.9% test accuracy; fine-tuning raises this to 98.3% and 98.8%, but on 1,407 PlantDoc field photographs accuracy is only 18% to 25%. "
     "The Grad-CAM maps of the two networks overlap with an intersection over union (IoU) of 0.435 on 75 test images. When images are blurred, noised, occluded or darkened, the Grad-CAM map changes at strengths "
     "where most predictions do not: the mean IoU with the original map is about 0.5 at the mildest strength. "
-    "On 60 images, the correlation between the maps of one image is 0.23 for Grad-CAM and LIME (0.09 between different images), 0.14 for Grad-CAM and SHAP (0.11), and 0.04 for SHAP and LIME (0.03). "
+    f"On {A300['n_images']} images, the correlation between the maps of one image is {GL['pearson_same_image']:.2f} for Grad-CAM and LIME ({GL['pearson_other_images']:.2f} between different images), {GS['pearson_same_image']:.2f} for Grad-CAM and SHAP ({GS['pearson_other_images']:.2f}), and {SL['pearson_same_image']:.2f} for SHAP and LIME ({SL['pearson_other_images']:.2f}). "
     "Score-CAM and Eigen-CAM do not link to SHAP or LIME better, and Integrated Gradients matches SHAP closely but not the others. Fine-tuning does not fix the weak links, and on field photographs the agreement between methods falls to about zero. "
     "A Siamese encoder trained with a supervised contrastive loss did not improve on plain correlation on unseen images: top-1 same-image matching was 0.075 to 0.117 for the encoder, "
     "0.192 for correlation, and 0.083 by chance. We list the likely causes.")
@@ -247,6 +252,11 @@ P("[[T:corr]] gives plain correlation of the 64 × 64 maps over the 60 images. T
   "Grad-CAM and SHAP are linked weakly (0.139 against 0.108). SHAP and LIME hardly at all (0.039 against 0.031). Even for the best pair, the right image is first in 8 of 100 cases. "
   f"The nearest map has the same predicted class in {cls_avg * 100:.1f}% of cases on average, against 8.7% by chance, so the maps identify the image more than the disease.")
 for x in T4: add(x)
+P(f"With {A300['n_images']} images the pattern is the same. Grad-CAM and LIME: {GL['pearson_same_image']:.3f} for the same image against {GL['pearson_other_images']:.3f} for other images. "
+  f"Grad-CAM and SHAP: {GS['pearson_same_image']:.3f} against {GS['pearson_other_images']:.3f}. SHAP and LIME: {SL['pearson_same_image']:.3f} against {SL['pearson_other_images']:.3f}. "
+  f"Grad-CAM and Eigen-CAM: {GE['pearson_same_image']:.3f} against {GE['pearson_other_images']:.3f}. "
+  f"For Grad-CAM and LIME the nearest map is the same image in {GL['top1_same_image'] * 100:.1f}% of cases, against {A300['chance_top1'] * 100:.2f}% by chance among {A300['n_images']} candidates. "
+  "Grad-CAM and LIME remain the strongest link of the three, and SHAP and LIME the weakest.")
 AG = jload("outputs/review/agreement_pv_base.json")
 if AG:
     pr = {k: v for k, v in AG["pairs"].items() if "ig" not in k.split("-")}
@@ -359,7 +369,7 @@ P("<i>Expert-annotated regions.</i> A map can be scored directly against a regio
   "Paul et al. [19] scored Grad-CAM maps against expert-annotated regions with the Pointing Game on 50 validation images of papaya leaves and report 87.3% for their layer-wise Grad-CAM. "
   "This kind of test can work for our setting. PlantVillage has no such masks and we had no expert time, so we did not do it. "
   "It would show whether a map lands on the lesion, not whether the network used the lesion, so it complements the checks here and does not replace them.")
-P("<i>Threats to validity.</i> The samples are small: 60 images for linking, 20 for stability, 75 for overlap and one for the sanity check, with one split and one seed for each classifier. "
+P("<i>Threats to validity.</i> The samples are limited: 300 images for the SHAP and LIME agreement tests of the frozen network and 60 for the other settings, 20 for stability, 75 for overlap and one for the sanity check, with one split and one seed for each classifier. "
   "SHAP is random: on one image the Grad-CAM–SHAP correlation was 0.17 in one run and 0.19 in another. Only MobileNetV2 was used for the agreement tests, and Integrated Gradients was run on the 60 PlantVillage images only. "
   "The PlantVillage photographs are on plain backgrounds, and the PlantDoc test depends on how we matched its classes to ours. "
   "Keeping only positive evidence at 64 × 64 discards evidence against the class and fine detail. "
@@ -370,7 +380,7 @@ P("<i>Threats to validity.</i> The samples are small: 60 images for linking, 20 
 H1("Conclusion")
 P("We trained two CNNs on a 15-class PlantVillage copy (test accuracy 0.918 and 0.889 with a frozen backbone, 0.983 and 0.988 fine-tuned), explained them with Grad-CAM, SHAP and LIME, "
   "and measured how the explanations relate. The Grad-CAM maps of the two networks overlap by 0.435 and change visibly under mild image changes. Grad-CAM and LIME maps of the same prediction are correlated "
-  "(0.23 against 0.09 for different images), Grad-CAM and SHAP weakly, SHAP and LIME barely. Score-CAM, Eigen-CAM and fine-tuning do not strengthen it; Integrated Gradients matches SHAP closely and nothing else. A Siamese encoder with a supervised contrastive loss did not improve on plain correlation on unseen images. "
+  f"({GL['pearson_same_image']:.2f} against {GL['pearson_other_images']:.2f} for different images), Grad-CAM and SHAP weakly, SHAP and LIME barely. Score-CAM, Eigen-CAM and fine-tuning do not strengthen it; Integrated Gradients matches SHAP closely and nothing else. A Siamese encoder with a supervised contrastive loss did not improve on plain correlation on unseen images. "
   "On field photographs accuracy fell to 18% to 25% and the agreement between methods fell to about zero.")
 
 # ------------------------------------------------------------ refs

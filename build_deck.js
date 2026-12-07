@@ -39,6 +39,7 @@ function stabMean(model, tag, method, set, col) {
   const v = set.map(([k, sv]) => d.find(r => r.perturbation === k && Math.abs(r.severity - sv) < 1e-9)[col]);
   return v.reduce((a, b) => a + b, 0) / v.length;
 }
+const A300 = readJSON("outputs/review/agreement_pv300.json");
 const ACC = m => readJSON(`outputs/eval/${m}_classification_report.json`).accuracy;
 const missing = [];
 const need = (name, v) => { if (v === null || v === undefined) missing.push(name); return v; };
@@ -295,25 +296,28 @@ function note(s, text) { s.addNotes(text); }
   note(s, "Be upfront that this is our reading of the request. The spec is docs/13, the results docs/12.");
 }
 
-// 9 ---------------------------------------------------- result 1: correlation
+// 9 ---------------------------------------------------- result 1: correlation (300 images)
 {
-  const s = titled("Result 1: Grad-CAM and LIME point at the same places", "Pearson correlation of the maps, all 60 images, no training");
+  const P3 = k => A300.pairs[k];
+  const L = ["Grad-CAM and LIME", "Grad-CAM and SHAP", "SHAP and LIME"], K3 = ["gradcam-lime", "gradcam-shap", "shap-lime"];
+  const s = titled("Result 1: Grad-CAM and LIME point at the same places", `Pearson correlation of the maps, ${A300.n_images} images, no training`);
   s.addChart(pres.charts.BAR, [
-    { name: "Same image", labels: ["Grad-CAM and LIME", "Grad-CAM and SHAP", "SHAP and LIME"], values: [0.231, 0.139, 0.039] },
-    { name: "Different images", labels: ["Grad-CAM and LIME", "Grad-CAM and SHAP", "SHAP and LIME"], values: [0.091, 0.108, 0.031] },
+    { name: "Same image", labels: L, values: K3.map(k => P3(k).pearson_same_image) },
+    { name: "Different images", labels: L, values: K3.map(k => P3(k).pearson_other_images) },
   ], {
     x: 0.5, y: 1.8, w: 7.6, h: 4.8, barDir: "col", barGrouping: "clustered", chartColors: [FOREST, "B8C4B3"],
     catAxisLabelFontSize: 12, catAxisLabelColor: MUTED, valAxisLabelFontSize: 10, valAxisLabelColor: MUTED, valAxisMaxVal: 0.3,
     valGridLine: { color: "E2E8DC", size: 1 }, catGridLine: { style: "none" }, showLegend: true, legendPos: "b", legendFontSize: 12,
     showValue: true, dataLabelFontSize: 11, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00",
   });
+  const f2 = x => x.toFixed(2);
   bullets(s, [
-    "Grad-CAM and LIME: 0.23 for the same image against 0.09 for different images",
-    "Grad-CAM and SHAP: 0.14 against 0.11",
-    "SHAP and LIME: 0.04 against 0.03. SHAP is noisy pixel by pixel",
-    "For the best pair the closest map is the right image 8% of the time (chance 1.7%): a measurable link",
+    `Grad-CAM and LIME: ${f2(P3("gradcam-lime").pearson_same_image)} for the same image against ${f2(P3("gradcam-lime").pearson_other_images)} for different images`,
+    `Grad-CAM and SHAP: ${f2(P3("gradcam-shap").pearson_same_image)} against ${f2(P3("gradcam-shap").pearson_other_images)}`,
+    `SHAP and LIME: ${f2(P3("shap-lime").pearson_same_image)} against ${f2(P3("shap-lime").pearson_other_images)}. SHAP is noisy pixel by pixel`,
+    `For Grad-CAM and LIME the closest map is the right image ${(P3("gradcam-lime").top1_same_image * 100).toFixed(0)}% of the time (chance ${(A300.chance_top1 * 100).toFixed(1)}%). The same pattern held on the first 60 images`,
   ], { x: 8.4, y: 1.9, w: 4.4, h: 4.8, fontSize: 16 });
-  note(s, "Source: outputs/correlate/analysis/mobilenet_v2_summary.json, raw_all_images. MobileNetV2 only.");
+  note(s, "Source: outputs/review/agreement_pv300.json, made by src/review/cam_agreement.py: 300 random test images, frozen MobileNetV2, SHAP and LIME run on all 300 (about 18 s per image on this laptop). The first 60 images give 0.23 against 0.09 for Grad-CAM and LIME (outputs/correlate/analysis).");
 }
 
 // 9b -------------------------------------------- do CAM methods agree more?
@@ -470,11 +474,11 @@ function note(s, text) { s.addNotes(text); }
   const b = (t, extra) => ({ text: t, options: Object.assign({ bullet: true, breakLine: true, paraSpaceAfter: 8 }, extra) });
   s.addText([
     b("Two CNNs classify 15 leaf diseases: 0.918 and 0.889 test accuracy frozen, 0.983 and 0.988 fine-tuned"),
-    b("Grad-CAM and LIME point at the same places (0.23 vs 0.09). Fine-tuning brings the CAM methods closer (Grad-CAM and Score-CAM 0.695 to 0.878) and steadies the maps"),
+    b(`Grad-CAM and LIME point at the same places (${A300.pairs["gradcam-lime"].pearson_same_image.toFixed(2)} vs ${A300.pairs["gradcam-lime"].pearson_other_images.toFixed(2)}, 300 images). Fine-tuning brings the CAM methods closer (Grad-CAM and Score-CAM 0.695 to 0.878) and steadies the maps`),
     b("Integrated Gradients matches SHAP closely (0.51; nearest map right for 59 of 60 images), which also shows the SHAP maps carry real signal"),
     b("A fully tested Siamese / SupCon encoder: plain correlation is the stronger link at this data size"),
     b("On 1,407 field photographs accuracy is 0.18 to 0.25", { paraSpaceAfter: 14 }),
-    { text: "Scope: SHAP and LIME on 60 images, robustness on 20 images, the sanity check on 1 image", options: { bullet: true, color: MUTED } },
+    { text: "Scope: SHAP and LIME on 300 images (60 for the other settings), robustness on 20 images, the sanity check on 1 image", options: { bullet: true, color: MUTED } },
   ], { x: 0.6, y: 1.8, w: 12.1, h: 4.6, fontFace: BODY, fontSize: 19, color: INK, valign: "top", margin: 0 });
   s.addText("Code, docs and numbers: github.com/Shashh-wat/xaiproject", { x: 0.6, y: 6.6, w: 12.1, h: 0.4, fontFace: BODY, fontSize: 14, color: FOREST, margin: 0 });
   note(s, "Summary: fine-tuning raises accuracy and steadies the maps; Grad-CAM and LIME point at the same places; Integrated Gradients matches SHAP; field photographs are a harder test.");
