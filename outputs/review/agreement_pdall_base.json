@@ -1,0 +1,12 @@
+{
+  "n_images": 1407,
+  "chance_top1": 0.0007107320540156361,
+  "pairs": {
+    "gradcam-eigencam": {
+      "pearson_same_image": 0.061517056267214515,
+      "pearson_other_images": 0.03575343205267923,
+      "top1_same_image": 0.005330490405117271
+    }
+  },
+  "accuracy_on_images": 0.2046908315565032
+}

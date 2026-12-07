@@ -22,8 +22,8 @@ from src.data.dataset import build_datasets
 from src.models.factory import build_model
 
 
-def load_checkpoint(model_name: str):
-    ckpt_path = CFG.checkpoints_dir / f"{model_name}.pt"
+def load_checkpoint(model_name: str, tag: str = ""):
+    ckpt_path = CFG.checkpoints_dir / f"{model_name}{tag}.pt"
     if not ckpt_path.exists():
         raise FileNotFoundError(
             f"No checkpoint at {ckpt_path}. Run "
@@ -52,9 +52,10 @@ def main():
     parser.add_argument("--model", required=True,
                          choices=["mobilenet_v2", "resnet50"])
     parser.add_argument("--batch_size", type=int, default=CFG.batch_size)
+    parser.add_argument("--tag", default="")
     args = parser.parse_args()
 
-    model, class_names = load_checkpoint(args.model)
+    model, class_names = load_checkpoint(args.model, args.tag)
     _, _, test_ds, _ = build_datasets()
     loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False,
                          num_workers=CFG.num_workers)
@@ -68,7 +69,7 @@ def main():
 
     report = classification_report(y_true, y_pred, target_names=class_names,
                                     output_dict=True, zero_division=0)
-    report_path = CFG.eval_dir / f"{args.model}_classification_report.json"
+    report_path = CFG.eval_dir / f"{args.model}{args.tag}_classification_report.json"
     with open(report_path, "w") as f:
         json.dump({"accuracy": acc, "macro_f1": macro_f1, **report}, f,
                    indent=2)
@@ -82,7 +83,7 @@ def main():
     ax.set_title(f"{args.model} confusion matrix (test set)")
     fig.colorbar(im, ax=ax, fraction=0.046)
     fig.tight_layout()
-    cm_path = CFG.eval_dir / f"{args.model}_confusion_matrix.png"
+    cm_path = CFG.eval_dir / f"{args.model}{args.tag}_confusion_matrix.png"
     fig.savefig(cm_path, dpi=150)
     plt.close(fig)
     print(f"[evaluate] wrote {cm_path}")

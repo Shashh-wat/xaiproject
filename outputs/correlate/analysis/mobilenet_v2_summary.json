@@ -1,0 +1,488 @@
+{
+  "model": "mobilenet_v2",
+  "n_images_test": 12,
+  "test": {
+    "learned": {
+      "gradcam->shap": {
+        "top1_same_image": 0.0,
+        "top3_same_image": 0.16666666666666666,
+        "top1_same_class": 0.25,
+        "mean_sim_same_image": 0.9155312180519104,
+        "mean_sim_other_image": 0.9047200679779053,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.25,
+        "top3_same_image": 0.3333333333333333,
+        "top1_same_class": 0.4166666666666667,
+        "mean_sim_same_image": 0.8700268864631653,
+        "mean_sim_other_image": 0.8738724589347839,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.0,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.08333333333333333,
+        "mean_sim_same_image": 0.9155312180519104,
+        "mean_sim_other_image": 0.9047200679779053,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->lime": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.25,
+        "mean_sim_same_image": 0.9145157933235168,
+        "mean_sim_other_image": 0.8860654234886169,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.25,
+        "top3_same_image": 0.3333333333333333,
+        "top1_same_class": 0.25,
+        "mean_sim_same_image": 0.8700268864631653,
+        "mean_sim_other_image": 0.8738725185394287,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->shap": {
+        "top1_same_image": 0.25,
+        "top3_same_image": 0.5,
+        "top1_same_class": 0.4166666666666667,
+        "mean_sim_same_image": 0.9145157933235168,
+        "mean_sim_other_image": 0.8860654234886169,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      }
+    },
+    "random_init": {
+      "gradcam->shap": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.998993456363678,
+        "mean_sim_other_image": 0.9989873766899109,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.9991922974586487,
+        "mean_sim_other_image": 0.999116837978363,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.998993456363678,
+        "mean_sim_other_image": 0.9989873766899109,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->lime": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.9974585175514221,
+        "mean_sim_other_image": 0.997467041015625,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.9991922974586487,
+        "mean_sim_other_image": 0.999116837978363,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->shap": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.9974585175514221,
+        "mean_sim_other_image": 0.9974669218063354,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      }
+    },
+    "raw": {
+      "gradcam->shap": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.08333333333333333,
+        "mean_sim_same_image": 0.1790144566042546,
+        "mean_sim_other_image": 0.1189118438692867,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.6666666666666666,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.22102986449410422,
+        "mean_sim_other_image": 0.05027162978354849,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.25,
+        "top3_same_image": 0.3333333333333333,
+        "top1_same_class": 0.25,
+        "mean_sim_same_image": 0.1790144566042546,
+        "mean_sim_other_image": 0.1189118438692867,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "shap->lime": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.4166666666666667,
+        "top1_same_class": 0.3333333333333333,
+        "mean_sim_same_image": 0.06985234215800924,
+        "mean_sim_other_image": 0.027669729183076596,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.16666666666666666,
+        "top3_same_image": 0.5833333333333334,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.22102986449410422,
+        "mean_sim_other_image": 0.050271629783548474,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      },
+      "lime->shap": {
+        "top1_same_image": 0.25,
+        "top3_same_image": 0.4166666666666667,
+        "top1_same_class": 0.3333333333333333,
+        "mean_sim_same_image": 0.06985234215800924,
+        "mean_sim_other_image": 0.0276697291830766,
+        "chance_top1_same_image": 0.08333333333333333,
+        "chance_top3_same_image": 0.25,
+        "chance_top1_same_class": 0.16666666666666666,
+        "n_images": 12
+      }
+    }
+  },
+  "n_images_train": 48,
+  "train": {
+    "learned": {
+      "gradcam->shap": {
+        "top1_same_image": 0.0625,
+        "top3_same_image": 0.14583333333333334,
+        "top1_same_class": 0.1875,
+        "mean_sim_same_image": 0.9388549327850342,
+        "mean_sim_other_image": 0.926639199256897,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.041666666666666664,
+        "top3_same_image": 0.20833333333333334,
+        "top1_same_class": 0.1875,
+        "mean_sim_same_image": 0.9401035308837891,
+        "mean_sim_other_image": 0.883709192276001,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.14583333333333334,
+        "top1_same_class": 0.08333333333333333,
+        "mean_sim_same_image": 0.9388549327850342,
+        "mean_sim_other_image": 0.926639199256897,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->lime": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.041666666666666664,
+        "top1_same_class": 0.041666666666666664,
+        "mean_sim_same_image": 0.9123823046684265,
+        "mean_sim_other_image": 0.8989791870117188,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.0625,
+        "top3_same_image": 0.20833333333333334,
+        "top1_same_class": 0.20833333333333334,
+        "mean_sim_same_image": 0.9401035308837891,
+        "mean_sim_other_image": 0.883709192276001,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->shap": {
+        "top1_same_image": 0.0625,
+        "top3_same_image": 0.14583333333333334,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.9123823046684265,
+        "mean_sim_other_image": 0.8989792466163635,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      }
+    },
+    "random_init": {
+      "gradcam->shap": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.0625,
+        "top1_same_class": 0.125,
+        "mean_sim_same_image": 0.9986607432365417,
+        "mean_sim_other_image": 0.9986581206321716,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.041666666666666664,
+        "top3_same_image": 0.10416666666666667,
+        "top1_same_class": 0.14583333333333334,
+        "mean_sim_same_image": 0.9993084073066711,
+        "mean_sim_other_image": 0.99924635887146,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.0625,
+        "top1_same_class": 0.041666666666666664,
+        "mean_sim_same_image": 0.9986607432365417,
+        "mean_sim_other_image": 0.9986581206321716,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->lime": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.0625,
+        "top1_same_class": 0.041666666666666664,
+        "mean_sim_same_image": 0.9970723986625671,
+        "mean_sim_other_image": 0.9970741271972656,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.0,
+        "top3_same_image": 0.041666666666666664,
+        "top1_same_class": 0.125,
+        "mean_sim_same_image": 0.9993084073066711,
+        "mean_sim_other_image": 0.99924635887146,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->shap": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.0625,
+        "top1_same_class": 0.125,
+        "mean_sim_same_image": 0.9970723986625671,
+        "mean_sim_other_image": 0.9970741271972656,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      }
+    },
+    "raw": {
+      "gradcam->shap": {
+        "top1_same_image": 0.041666666666666664,
+        "top3_same_image": 0.125,
+        "top1_same_class": 0.08333333333333333,
+        "mean_sim_same_image": 0.12931299644838054,
+        "mean_sim_other_image": 0.10563155224371289,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.10416666666666667,
+        "top3_same_image": 0.16666666666666666,
+        "top1_same_class": 0.14583333333333334,
+        "mean_sim_same_image": 0.23301371239749577,
+        "mean_sim_other_image": 0.09659447228631715,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.020833333333333332,
+        "top3_same_image": 0.10416666666666667,
+        "top1_same_class": 0.041666666666666664,
+        "mean_sim_same_image": 0.12931299644838054,
+        "mean_sim_other_image": 0.10563155224371289,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "shap->lime": {
+        "top1_same_image": 0.0625,
+        "top3_same_image": 0.14583333333333334,
+        "top1_same_class": 0.125,
+        "mean_sim_same_image": 0.031304043957475956,
+        "mean_sim_other_image": 0.029036434040455267,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.125,
+        "top3_same_image": 0.25,
+        "top1_same_class": 0.16666666666666666,
+        "mean_sim_same_image": 0.23301371239749577,
+        "mean_sim_other_image": 0.09659447228631715,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      },
+      "lime->shap": {
+        "top1_same_image": 0.041666666666666664,
+        "top3_same_image": 0.10416666666666667,
+        "top1_same_class": 0.0625,
+        "mean_sim_same_image": 0.031304043957475956,
+        "mean_sim_other_image": 0.029036434040455267,
+        "chance_top1_same_image": 0.020833333333333332,
+        "chance_top3_same_image": 0.0625,
+        "chance_top1_same_class": 0.09288194444444446,
+        "n_images": 48
+      }
+    }
+  },
+  "raw_all_images": {
+    "n_images": 60,
+    "pairs": {
+      "gradcam->shap": {
+        "top1_same_image": 0.05,
+        "top3_same_image": 0.11666666666666667,
+        "top1_same_class": 0.11666666666666667,
+        "mean_sim_same_image": 0.13925328847955534,
+        "mean_sim_other_image": 0.10845712166200769,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      },
+      "gradcam->lime": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.11666666666666667,
+        "top1_same_class": 0.15,
+        "mean_sim_same_image": 0.23061694281681744,
+        "mean_sim_other_image": 0.09104745052718656,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      },
+      "shap->gradcam": {
+        "top1_same_image": 0.03333333333333333,
+        "top3_same_image": 0.13333333333333333,
+        "top1_same_class": 0.06666666666666667,
+        "mean_sim_same_image": 0.13925328847955534,
+        "mean_sim_other_image": 0.10845712166200769,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      },
+      "shap->lime": {
+        "top1_same_image": 0.05,
+        "top3_same_image": 0.1,
+        "top1_same_class": 0.11666666666666667,
+        "mean_sim_same_image": 0.039013703597582605,
+        "mean_sim_other_image": 0.03066626020487225,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      },
+      "lime->gradcam": {
+        "top1_same_image": 0.08333333333333333,
+        "top3_same_image": 0.18333333333333332,
+        "top1_same_class": 0.11666666666666667,
+        "mean_sim_same_image": 0.23061694281681744,
+        "mean_sim_other_image": 0.09104745052718656,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      },
+      "lime->shap": {
+        "top1_same_image": 0.05,
+        "top3_same_image": 0.1,
+        "top1_same_class": 0.11666666666666667,
+        "mean_sim_same_image": 0.039013703597582605,
+        "mean_sim_other_image": 0.03066626020487225,
+        "chance_top1_same_image": 0.016666666666666666,
+        "chance_top3_same_image": 0.05,
+        "chance_top1_same_class": 0.08666666666666664,
+        "n_images": 60
+      }
+    }
+  }
+}

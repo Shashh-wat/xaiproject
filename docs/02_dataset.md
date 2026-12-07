@@ -26,15 +26,28 @@ some PlantVillage papers describe. Actual numbers from this mirror:
   `src/config.py:kaggle_dataset` / `download.py` accordingly — this repo
   defaults to the smaller, faster-to-download 15-class mirror.
 
-## Optional stretch / robustness dataset: PlantDoc
+## Field photographs: PlantDoc (used in the paper)
 
-- ~2,600 images, 13 species, 17 classes, captured in **real field
-  conditions** (cluttered background, varying lighting). Much harder.
-- Useful in `docs/07_trust_robustness.md` as an out-of-distribution test set:
-  train on PlantVillage, evaluate Grad-CAM/accuracy on PlantDoc images to see
-  how much the "lab-condition" model degrades on real photos. This is a
-  strong, easy-to-explain robustness result for the paper if you have time.
-- Kaggle mirror: `nirmalsankalana/plantdoc-dataset`.
+PlantDoc (Singh et al., CoDS-COMAD 2020, arXiv:1911.10317) has web photographs
+with cluttered backgrounds. The paper reports 2,598 images, 13 species and 27
+classes. The Kaggle copy used here (`nirmalsankalana/plantdoc-dataset`, train and
+test folders) has 2,922 images in 28 folders.
+
+Checked in `src/review/eval_plantdoc.py` and by hand (see `docs/15_reviewer_comments.md`):
+
+- 13 folders map onto our 15 classes, 1,407 images (train and test folders
+  together). Healthy potato and tomato target spot have no PlantDoc folder.
+- Tomato spider mite has 2 images, both collages of several leaves. Leaving them
+  out changes no accuracy by more than 0.001, so they stay.
+- PlantDoc's "Bell pepper leaf spot" was taken as our bell pepper bacterial spot.
+  Not verified beyond looking at sample images.
+- No PlantDoc image is a copy or near-copy of a PlantVillage image (file hash and
+  average-hash check over all 20,638 PlantVillage images).
+- Accuracy: MobileNetV2 0.205 frozen and 0.178 fine-tuned; ResNet50 0.234 and
+  0.251. The networks do not answer one class: the frozen MobileNetV2 says
+  tomato late blight for 52% of the images (the largest true class is 16.9%).
+
+Download: `kagglehub.dataset_download("nirmalsankalana/plantdoc-dataset")`.
 
 ## Getting the data
 

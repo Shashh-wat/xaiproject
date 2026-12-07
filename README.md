@@ -63,8 +63,10 @@ python -m src.correlate.analyze --model mobilenet_v2
 uvicorn src.api.main:app --port 8000              # then open http://localhost:8000
 ```
 
-`data/` and `outputs/` (dataset, model files, cached maps, figures) are not in
-git. Train the models and build the maps locally.
+`data/` and the large files in `outputs/` (dataset, model files, cached maps,
+figures) are not in git. Train the models and build the maps locally. The small
+result files (json and csv under `outputs/`) are in git: the paper's tables are
+built from them (`report/build_icisas.py`).
 
 ## Notes
 

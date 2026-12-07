@@ -1,0 +1,57 @@
+{
+  "n_images": 60,
+  "chance_top1": 0.016666666666666666,
+  "pairs": {
+    "gradcam-scorecam": {
+      "pearson_same_image": 0.8777228381927532,
+      "pearson_other_images": 0.581242206280501,
+      "top1_same_image": 0.5666666666666667
+    },
+    "gradcam-eigencam": {
+      "pearson_same_image": 0.8201907431815123,
+      "pearson_other_images": 0.5908391474367488,
+      "top1_same_image": 0.30833333333333335
+    },
+    "gradcam-shap": {
+      "pearson_same_image": 0.23062091672928148,
+      "pearson_other_images": 0.17199584082770553,
+      "top1_same_image": 0.1
+    },
+    "gradcam-lime": {
+      "pearson_same_image": 0.19885421118190552,
+      "pearson_other_images": 0.11963097640751653,
+      "top1_same_image": 0.10833333333333334
+    },
+    "scorecam-eigencam": {
+      "pearson_same_image": 0.6735276228593438,
+      "pearson_other_images": 0.4933937102639607,
+      "top1_same_image": 0.26666666666666666
+    },
+    "scorecam-shap": {
+      "pearson_same_image": 0.2454243228737936,
+      "pearson_other_images": 0.1787645186764312,
+      "top1_same_image": 0.08333333333333334
+    },
+    "scorecam-lime": {
+      "pearson_same_image": 0.18684368832828083,
+      "pearson_other_images": 0.11410377391873369,
+      "top1_same_image": 0.1
+    },
+    "eigencam-shap": {
+      "pearson_same_image": 0.20092728994497255,
+      "pearson_other_images": 0.14919769974646024,
+      "top1_same_image": 0.06666666666666667
+    },
+    "eigencam-lime": {
+      "pearson_same_image": 0.16097822250644436,
+      "pearson_other_images": 0.10884593128658317,
+      "top1_same_image": 0.09166666666666667
+    },
+    "shap-lime": {
+      "pearson_same_image": 0.07603154573728696,
+      "pearson_other_images": 0.036560425790362096,
+      "top1_same_image": 0.09166666666666667
+    }
+  },
+  "accuracy_on_images": 1.0
+}

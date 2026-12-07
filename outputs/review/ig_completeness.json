@@ -1,0 +1,69 @@
+{
+ "note": "MobileNetV2 frozen, first 4 of the 60 PlantVillage images. The attributions should add up to the change in the class score between baseline and input.",
+ "rows": [
+  {
+   "image": 0,
+   "baseline": "black",
+   "change_in_class_score": 2.39,
+   "sum_100_steps": 6.48,
+   "sum_300_steps": 5.97,
+   "error_300_steps": 1.4979079497907948
+  },
+  {
+   "image": 0,
+   "baseline": "mean gray",
+   "change_in_class_score": 6.4,
+   "sum_100_steps": 6.52,
+   "sum_300_steps": 6.72,
+   "error_300_steps": 0.049999999999999906
+  },
+  {
+   "image": 1,
+   "baseline": "black",
+   "change_in_class_score": 2.81,
+   "sum_100_steps": 16.26,
+   "sum_300_steps": 17.08,
+   "error_300_steps": 5.078291814946619
+  },
+  {
+   "image": 1,
+   "baseline": "mean gray",
+   "change_in_class_score": 13.4,
+   "sum_100_steps": 15.79,
+   "sum_300_steps": 13.89,
+   "error_300_steps": 0.036567164179104494
+  },
+  {
+   "image": 2,
+   "baseline": "black",
+   "change_in_class_score": 7.69,
+   "sum_100_steps": 18.31,
+   "sum_300_steps": 20.45,
+   "error_300_steps": 1.6592977893368006
+  },
+  {
+   "image": 2,
+   "baseline": "mean gray",
+   "change_in_class_score": 18.07,
+   "sum_100_steps": 15.34,
+   "sum_300_steps": 19.07,
+   "error_300_steps": 0.05534034311012728
+  },
+  {
+   "image": 3,
+   "baseline": "black",
+   "change_in_class_score": 2.35,
+   "sum_100_steps": 22.72,
+   "sum_300_steps": 16.61,
+   "error_300_steps": 6.068085106382979
+  },
+  {
+   "image": 3,
+   "baseline": "mean gray",
+   "change_in_class_score": 13.21,
+   "sum_100_steps": 14.45,
+   "sum_300_steps": 13.71,
+   "error_300_steps": 0.037850113550340646
+  }
+ ]
+}

@@ -2,9 +2,18 @@
 __pycache__/
 *.pyc
 data/
-outputs/
+# outputs: keep the small result files (json, csv) that the paper's tables are built from.
+# Leave out model files, cached maps, figures, and the files that list local image paths.
+outputs/**
+!outputs/**/
+!outputs/**/*.json
+!outputs/**/*.csv
+outputs/**/maps/
+outputs/review/images_*.json
+outputs/correlate/metadata.csv
 .DS_Store
 *.egg-info/
 .streamlit/
 node_modules/
 *.log
+~$*

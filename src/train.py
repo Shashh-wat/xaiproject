@@ -52,7 +52,13 @@ def main():
                          help="Unfreeze the last N backbone blocks/layers "
                               "for fine-tuning (0 = frozen backbone, "
                               "linear-probe only).")
+    parser.add_argument("--tag", default="",
+                         help="Suffix for the checkpoint and history file "
+                              "(e.g. _ft), so the frozen baseline is kept.")
+    parser.add_argument("--lr_backbone", type=float, default=CFG.lr_backbone,
+                         help="Learning rate for unfrozen backbone layers.")
     args = parser.parse_args()
+    CFG.lr_backbone = args.lr_backbone
 
     print(f"[train] device={DEVICE}")
     train_ds, val_ds, test_ds, class_names = build_datasets()
@@ -75,7 +81,7 @@ def main():
     history = {"train_loss": [], "train_acc": [], "val_loss": [],
                "val_acc": []}
     best_val_acc = -1.0
-    ckpt_path = CFG.checkpoints_dir / f"{args.model}.pt"
+    ckpt_path = CFG.checkpoints_dir / f"{args.model}{args.tag}.pt"
 
     for epoch in range(1, args.epochs + 1):
         t0 = time.time()
@@ -106,7 +112,7 @@ def main():
             print(f"[train] new best val_acc={val_acc:.4f}, "
                   f"saved to {ckpt_path}")
 
-    hist_path = CFG.checkpoints_dir / f"{args.model}_history.json"
+    hist_path = CFG.checkpoints_dir / f"{args.model}{args.tag}_history.json"
     with open(hist_path, "w") as f:
         json.dump(history, f, indent=2)
     print(f"[train] done. best val_acc={best_val_acc:.4f}. "

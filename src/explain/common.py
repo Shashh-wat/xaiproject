@@ -14,8 +14,8 @@ from src.data.dataset import build_transforms, denormalize
 from src.models.factory import build_model
 
 
-def load_model(model_name: str):
-    ckpt_path = CFG.checkpoints_dir / f"{model_name}.pt"
+def load_model(model_name: str, tag: str = ""):
+    ckpt_path = CFG.checkpoints_dir / f"{model_name}{tag}.pt"
     if not ckpt_path.exists():
         raise FileNotFoundError(
             f"No checkpoint at {ckpt_path}. Run "
