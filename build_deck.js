@@ -491,7 +491,7 @@ function note(s, text) { s.addNotes(text); }
     ["Why were the backbones frozen?", "The aim was to measure explanations, and everything ran on one laptop. Fine-tuning was tested: 0.918 to 0.983 (MobileNetV2) and 0.889 to 0.988 (ResNet50)."],
     ["Do more epochs help?", "No sign of it: validation accuracy was flat from epoch 2 and training accuracy was not above validation accuracy."],
     ["Which method is most reliable?", "Not shown. No method was scored against the diseased region. Grad-CAM is the cheap default. Score-CAM was more stable on the frozen network only, and costs about 15 times more."],
-    ["What about field photographs?", "Accuracy falls to 0.18 to 0.25 on PlantDoc, and agreement between methods falls to about zero on 60 photographs. Most predictions there are wrong, so the maps explain wrong answers."],
+    ["What about field photographs?", "Accuracy is 0.18 to 0.25 on PlantDoc. On 60 photographs the maps of different images stop correlating and the pairs with SHAP stay near zero. Most predictions there are wrong, so the maps explain wrong answers."],
   ];
   qa.forEach(([q, a], i) => {
     const y = 1.55 + i * 1.3;

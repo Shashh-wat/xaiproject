@@ -197,6 +197,23 @@ for x in B:
         k += 1; TNUM[key] = roman(k)
 B = [re.sub(r"\[\[T:(\w+)\]\]", lambda m: "Table " + TNUM[m.group(1)], x) for x in B]
 print("table order:", TNUM)
+# IEEE: number references in order of first citation. Citations are single numbers in brackets, such as [3].
+_cite = re.compile(r"\[(\d{1,2})\]")
+_is_ref = lambda x: 'w:val="references"' in x
+_order = []
+for x in B:
+    if _is_ref(x): continue
+    for m in _cite.finditer(x):
+        n = int(m.group(1))
+        if n not in _order: _order.append(n)
+_ref_items = [x for x in B if _is_ref(x)]
+assert sorted(_order) == list(range(1, len(_ref_items) + 1)), ("citations and reference list do not match", sorted(_order), len(_ref_items))
+_new = {old: k + 1 for k, old in enumerate(_order)}
+B = [x if _is_ref(x) else _cite.sub(lambda m: f"[{_new[int(m.group(1))]}]", x) for x in B]
+_slots = [i for i, x in enumerate(B) if _is_ref(x)]
+for slot, old in zip(_slots, _order):
+    B[slot] = _ref_items[old - 1]
+print("reference numbers (old -> new):", {o: n for o, n in _new.items() if o != n})
 body = "".join(B)
 
 tpl = zipfile.ZipFile(TEMPLATE)

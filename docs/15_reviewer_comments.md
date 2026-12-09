@@ -127,3 +127,14 @@ Numbers are from `outputs/` (see `docs/RUN_LOG.md` style sources in the paper). 
 - SHAP and LIME were run on 300 images for the frozen MobileNetV2 and on 60 images for the other settings. A third architecture and ResNet50 SHAP and LIME were not run.
 - PlantDoc class matching is ours and unchecked (bell pepper leaf spot taken as bell pepper bacterial spot).
 - The first-page footer still has the template text (`XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE`). The organisers fill it.
+
+## Final audit of the paper (9 Dec 2026)
+
+Checked: numbers, citations, cross-references, wording. Result: 8 pages on A4, no placeholders.
+
+- **Numbers.** 59 of 60 numbers re-computed from `outputs/` and found in the text. The 60th is the value 56 ("56 of the 60 classified correctly"), which also matches. Parameter counts (19,215; 30,735; 31,840; 1,818,831; 22,093,839) re-counted from the code.
+- **Numbers without a saved result file.** The weight-randomization values (0.014, 0.366, 0.340, -0.293, 0.040), the demonstration-image similarities (0.83 to 0.94 and 0.13 to 0.45), and the run times (17 s per uploaded image) come from `docs/RUN_LOG.md`, not from a result file. Score-CAM 4.5 s against Grad-CAM 0.3 s was timed once on one image.
+- **Citations.** All 20 references are cited, none is missing, and they are numbered in order of first citation. All arXiv titles and authors were checked against arxiv.org. Mohanty et al.: 54,306 images, 14 species, 26 diseases, 99.35% and 31.4% are in the arXiv abstract. PlantSeg, Paul et al., PlantDoc, Bromley et al., Sundararajan et al. and MobileNetV2 (pp. 4510-4520) were also checked. Eigen-CAM now cites its venue (IJCNN 2020).
+- **Not checked against a source in this audit:** Deng et al. (ImageNet) pages, Kingma and Ba (Adam), the Gildenblat repository year, and the Kaggle access date (Sep. 2026).
+- **Fixed during the audit.** Reference numbering (it was not in order of first citation). CNN, SHAP, LIME and "CAM methods" were not spelled out at first use. "Agreement between methods falls to about zero" on field photographs overstated the data; it now says the maps of different images stop correlating, the pairs with SHAP stay near zero, and Grad-CAM and Eigen-CAM no longer agree. A stray claim that ResNet50 was "near the largest-class figure" was removed.
+- **Still the template's text.** The first-page footer reads `XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE`. The organisers supply that line.
